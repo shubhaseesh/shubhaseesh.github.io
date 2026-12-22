@@ -1,0 +1,12 @@
+export const site = {
+  name: "Shubhaseesh Kumar",
+  role: "AI Engineer",
+  location: "Bengaluru, India",
+  description:
+    "Shubhaseesh Kumar builds React interfaces and the systems behind them. AI engineer in Bengaluru.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shubhaseesh.dev",
+  email: "shubhaseesh09@gmail.com",
+  github: "https://github.com/shubhaseesh",
+  linkedin: "https://www.linkedin.com/in/shubhaseesh-kumar-91749169",
+  source: "https://github.com/shubhaseesh/shubhaseesh.dev/blob/develop/apps/web",
+};

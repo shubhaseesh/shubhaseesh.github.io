@@ -1,0 +1,18 @@
+{
+  "name": "shubhaseesh.dev",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "check": "biome check . && pnpm --filter web typecheck",
+    "fix": "biome check --write .",
+    "test": "pnpm --filter web test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11"
+  }
+}
