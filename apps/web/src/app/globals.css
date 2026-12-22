@@ -111,6 +111,11 @@
       max-width: 65ch;
       margin-top: 1.1em;
     }
+    & > .demo {
+      max-width: none;
+      margin-block: 2.5rem;
+      font-size: 1rem;
+    }
     & > figure {
       max-width: 60rem;
       margin-block: 2.5rem;

@@ -1,0 +1,35 @@
+---
+title: Customer engagement platform
+summary: One place for a business to manage its customers and message them on WhatsApp, email, SMS and RCS. Try the working model inside.
+role: Developer on the product
+year: Before May 2026
+stack: [React, TypeScript]
+order: 1
+image:
+  src: /work/platform.webp
+  alt: A board of sample customers in three stages, with tabs for CRM, Tables, Workflows and Channels
+---
+
+Sales, support and marketing teams often keep customers in one tool, tasks in another and messages in several more. I worked on a product that brings them together.
+
+## Try a small model of it
+
+I rebuilt the main idea from scratch for this page, so you can use it instead of reading about it. Move Asha to Contacted, then open Workflows to see what would be sent.
+
+<CustomerPlatform />
+
+The customers are made up, nothing is really sent, and none of this is the product's own code or design.
+
+## The parts
+
+**CRM** shows where each customer stands. Moving a card is also what sets everything else in motion.
+
+**Tables** are the same records in rows, for when you need to change many at once.
+
+**Workflows** decide what happens next: send a message, wait a few days, send another.
+
+**Channels** carry the message over WhatsApp, email, SMS or RCS. Each has its own rules, so a message has to be previewed for the channel it will use.
+
+## One set of records
+
+In the model above, all four tabs read the same state. Rename a customer in Tables and the board and the message preview change too, because there is only one copy to update.

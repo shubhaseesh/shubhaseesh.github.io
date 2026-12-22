@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const pages = [
   "/",
+  "/work/customer-platform",
   "/work/this-website",
   "/work/meeting-scheduler",
   "/lab/request-log",
@@ -99,4 +100,50 @@ test("request log searches, sorts and draws few rows", async ({ page }) => {
   await page.getByLabel("Search requests").fill("nothing like this");
   await expect(matches).toHaveText("0 of 50,000 requests match");
   await expect(page.getByText("No requests match.")).toBeVisible();
+});
+
+test("customer platform: a move on the board starts the workflow", async ({ page }) => {
+  await page.goto("/work/customer-platform");
+  const tab = (name: string) => page.getByRole("tab", { name });
+  const status = page.getByRole("status").filter({ hasText: /workflow/i });
+
+  await page.getByLabel("Stage for Asha Rao").selectOption("Contacted");
+  await expect(page.getByRole("region", { name: "Contacted" })).toContainText("Asha Rao");
+  await expect(status).toHaveText("Workflow started for Asha Rao. Messages planned: 2.");
+
+  await tab("CRM").press("ArrowRight");
+  await expect(tab("Tables")).toBeFocused();
+  await page.getByLabel("Name, row 1").fill("Zoya Khan");
+
+  await tab("Workflows").click();
+  await expect(page.getByText("Day 0: WhatsApp message")).toBeVisible();
+  await expect(page.getByText("Day 2: Email message")).toBeVisible();
+
+  await tab("Channels").click();
+  await expect(page.getByText("Hi Zoya, thanks")).toBeVisible();
+  await page.getByLabel("Channel", { exact: true }).selectOption("SMS");
+  await page.getByLabel("Message").fill("a".repeat(161));
+  await expect(page.getByText("161 characters, sent as 2 parts.")).toBeVisible();
+  await page.getByLabel("Message").fill(`${"a".repeat(69)}😀`);
+  await expect(page.getByText("71 characters, sent as 2 parts.")).toBeVisible();
+});
+
+test("customer platform: every tab is accessible and fits", async ({ page }) => {
+  await page.goto("/work/customer-platform");
+  for (const name of ["CRM", "Tables", "Workflows", "Channels"]) {
+    await page.getByRole("tab", { name }).click();
+    const result = await new AxeBuilder({ page }).analyze();
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  }
+});
+
+test("customer platform: cards can be dragged", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Phones use the stage menu");
+  await page.goto("/work/customer-platform");
+  await page.getByText("Imran Qureshi").dragTo(page.getByRole("region", { name: "Won" }));
+  await expect(page.getByRole("region", { name: "Won" })).toContainText("Imran Qureshi");
 });
