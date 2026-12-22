@@ -1,4 +1,4 @@
-# shubhaseesh.dev
+# shubhaseesh.github.io
 
 My portfolio. Press **Inspect** on any page and each part names itself, explains why it exists and links to its code.
 
@@ -34,11 +34,6 @@ pnpm dev        # http://localhost:3000
 
 To hide a section, set `enabled: false` in `src/config/sections.ts`. Name, email and links are in `src/config/site.ts`. Colours are at the top of `src/app/globals.css`.
 
-## Put it online with Vercel
+## How it goes live
 
-1. In Vercel, choose **Add New > Project** and import this repository.
-2. Set **Root Directory** to `apps/web`. Leave the other settings as they are.
-3. Add the environment variable `NEXT_PUBLIC_SITE_URL` with the site's full address, such as `https://shubhaseesh.dev`. Link previews and the sitemap use it.
-4. Deploy. After that, each push to the production branch goes live.
-
-If Vercel doesn't pick `develop` as the production branch, change it in the project settings.
+Every push to `develop` is checked and tested, then published to https://shubhaseesh.github.io with GitHub Pages. If a check fails, the live site stays as it was.
