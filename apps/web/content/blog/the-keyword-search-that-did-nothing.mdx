@@ -1,0 +1,31 @@
+---
+title: The keyword search that did nothing
+summary: We had hybrid search. Then one line of sorting turned it back into plain vector search, and nobody could tell.
+date: "2026-12-26"
+topic: Retrieval
+pinned: true
+---
+
+Hybrid search runs two searches and merges them. One compares meaning, with embeddings. The other compares words, with BM25. We had both. On every search I tested, the top results were exactly what you would get with the keyword half switched off.
+
+## How a good list went bad
+
+The search service did the right thing. It merged the two lists by place, using reciprocal rank fusion, and returned them in that order. Each result also carried a field called `score`.
+
+The app that called it collected results from several places, so it sorted them again, by `score`. That sounds harmless. But `score` held the meaning score, not the merged one. One line put everything back in the order of the vector search.
+
+There was no error. The results looked reasonable, because vector search is reasonable. It just wasn't what we thought we were running.
+
+## What it cost
+
+Our system looks for conflicts between documents. In my tests, some known conflicts never reached the language model. In each case the merged list had the right passage near the top. After the second sort it had dropped just below the point where we stopped reading.
+
+It would have been easy to blame the model for those, and to try a bigger one. The model had never seen them.
+
+You can see the same thing in the [search lab](/work/document-ai). Choose "Combined, then re-sorted" and compare it with "Meaning".
+
+## What I do now
+
+- **Count what each step loses.** A single score at the end says little. A count after every step says where to look.
+- **Compare against each half alone.** If hybrid search gives the same results as vector search on every question, something is wrong.
+- **Be suspicious of a field called score.** Write down which score it is, or keep the order you were given.

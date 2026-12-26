@@ -1,0 +1,38 @@
+---
+title: Asking the model three times didn't make it steadier
+summary: The same code got a different score every time I ran it. Voting between three answers sounded like the cure. It wasn't.
+date: "2026-12-26"
+topic: Evaluation
+pinned: true
+---
+
+I was working on a pipeline that reads a requirements document and writes the use cases in it. To score it, I had a fixed set of documents with the use cases written by hand. I ran the same code twice, on the same input, and the two scores were far enough apart to look like a real change.
+
+The temperature was already 0. That makes a model pick its most likely next word. It doesn't promise the same answer twice.
+
+## How much was luck
+
+I ran it three times and looked at each use case instead of the total. They fell into three groups:
+
+- right every time
+- wrong every time
+- changing from run to run
+
+The third group was not small. I had been comparing versions of the code on differences smaller than that.
+
+## The idea that should have worked
+
+If one answer is shaky, ask three times and keep the one that agrees most with the others. This helps when the answers are short and one of them is right.
+
+I built it and scored it. The result was no better than an average single run, and it didn't get steadier. It also cost three times as much, so I stopped there.
+
+## Why it failed
+
+The three answers weren't small variations of one answer. The model grouped the requirements in different ways each time. There was no majority to find. Voting picked one of three different readings, and which one it picked was also down to luck.
+
+## What I took from it
+
+- **Run it more than once before you believe a number.** One run can't tell a better prompt from a lucky day.
+- **Look at which items change.** The total hides that some parts are solid and others are a coin toss.
+- **Voting needs answers that can agree.** It suits a yes or no. It doesn't suit a grouping with a thousand possible shapes.
+- **Take from the document what the document says.** When it has a table of who does what, reading the table is steadier than asking a model to work it out.

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/button";
 import { Mdx } from "@/components/mdx";
-import { Part } from "@/features/inspect/part";
+import { TechList } from "@/components/tech";
+import { Showcase } from "@/features/showcase/showcase";
 import { getWork } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -22,46 +24,66 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
   const project = all[index];
   if (!project) notFound();
   const next = all[(index + 1) % all.length];
+  // A line with <Screens /> in the file marks where the interactive screens go.
+  const [intro = "", story] = project.body.split("<Screens />");
+
+  const facts = (
+    <dl className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-[auto_auto_1fr]">
+      <Fact label="Role" value={project.role} />
+      <Fact label="When" value={project.year} />
+      <Fact label="Built with" value={<TechList names={project.stack} />} />
+    </dl>
+  );
 
   return (
     <article>
       <div className="bg-field text-on-field">
-        <Part
-          name="Project header"
-          file="src/app/work/[slug]/page.tsx"
-          note={`Title, role and tools come from the top of content/work/${slug}.mdx.`}
-        >
-          <header className="wrap pt-12 pb-14 sm:pt-20 sm:pb-20">
-            <h1 className="display text-[clamp(2.5rem,7vw,6.5rem)]">{project.title}</h1>
-            <p className="mt-6 max-w-[56ch] text-xl sm:text-2xl">{project.summary}</p>
-            <dl className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-[auto_auto_1fr]">
-              <Fact label="Role" value={project.role} />
-              <Fact label="When" value={project.year} />
-              <Fact label="Built with" value={project.stack.join(", ")} />
-            </dl>
-            {(project.live || project.code) && (
-              <div className="mt-10 flex flex-wrap gap-3">
-                {project.live && <ButtonLink href={project.live}>Open the app</ButtonLink>}
-                {project.code && (
-                  <ButtonLink tone="outline" href={project.code}>
-                    View the code
-                  </ButtonLink>
-                )}
-              </div>
-            )}
-          </header>
-        </Part>
+        <header className={story ? "wrap pt-6 pb-8" : "wrap pt-12 pb-14 sm:pt-20 sm:pb-20"}>
+          <h1
+            className={
+              story
+                ? "display text-[clamp(2rem,4.5vw,4rem)]"
+                : "display text-[clamp(2.5rem,7vw,6.5rem)]"
+            }
+          >
+            {project.title}
+          </h1>
+          <p
+            className={
+              story ? "mt-4 max-w-[75ch] text-lg" : "mt-6 max-w-[56ch] text-xl sm:text-2xl"
+            }
+          >
+            {project.summary}
+          </p>
+          {!story && facts}
+          {(project.live || project.code) && (
+            <div className="mt-10 flex flex-wrap gap-3">
+              {project.live && <ButtonLink href={project.live}>Open the app</ButtonLink>}
+              {project.code && (
+                <ButtonLink tone="outline" href={project.code}>
+                  View the code
+                </ButtonLink>
+              )}
+            </div>
+          )}
+        </header>
       </div>
 
-      <Part
-        name="Project story"
-        file={`content/work/${slug}.mdx`}
-        note="A text file with Markdown and a few components. Writing a new one needs no code."
-      >
+      {intro.trim() && (
         <div className="wrap py-14 sm:py-20">
-          <Mdx source={project.body} />
+          <Mdx source={intro} />
         </div>
-      </Part>
+      )}
+
+      {story && (
+        <>
+          <Showcase />
+          <div className="wrap py-14 sm:py-20">
+            <Mdx source={story} />
+            {facts}
+          </div>
+        </>
+      )}
 
       {next && next.slug !== slug && (
         <nav aria-label="More work" className="bg-haze">
@@ -80,7 +102,7 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div>
       <dt className="font-bold">{label}</dt>

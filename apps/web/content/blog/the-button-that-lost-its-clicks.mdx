@@ -1,0 +1,35 @@
+---
+title: The button that lost its clicks to a line
+summary: A plus button on a workflow canvas looked fine and did nothing when you pressed its centre. A thin line was in the way.
+date: "2026-12-26"
+topic: Debugging
+---
+
+The [workflow builder](/work/customer-platform#workflows) has a round plus button on the line between two steps. Press it and you can add a step there. In one test, pressing it did nothing at all.
+
+## Everything looked right
+
+The button was visible, enabled and not moving. The test tool, Playwright, clicks the exact middle of an element, and it reports what it hit if something else is in the way. What it hit was the line.
+
+The button sits in the middle of the line, so the line should run behind it.
+
+## Why it was on top
+
+The canvas is built with React Flow. When a step is selected, React Flow lifts the lines connected to it, using a high `z-index`. The first step was selected, so its line was lifted above the button.
+
+The line is thin, so only a press on the middle of the button was lost. That is the kind of bug people describe as "it works most of the time".
+
+## The fix
+
+One line of CSS keeps the button above any lifted line:
+
+```ts
+// The canvas lifts the lines of a selected step to 1000; the button stays above them.
+zIndex: 1001,
+```
+
+## What I took from it
+
+- A test that clicks like a person finds bugs that a test calling the function directly can't see.
+- When something works only sometimes, look for a state that changes the layers, such as selected, focused or open.
+- Write down why a strange number is there. Nobody should have to rediscover 1001.

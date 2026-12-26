@@ -13,9 +13,6 @@ const workSchema = z.strictObject({
   order: z.number(),
   live: z.url().optional(),
   code: z.url().optional(),
-  image: z
-    .strictObject({ src: z.string().startsWith("/work/"), alt: z.string().min(10) })
-    .optional(),
 });
 
 const experienceSchema = z.strictObject({
@@ -24,7 +21,17 @@ const experienceSchema = z.strictObject({
   order: z.number(),
 });
 
-function readFolder<T extends { order: number }>(folder: string, schema: z.ZodType<T>) {
+const postSchema = z.strictObject({
+  title: z.string(),
+  summary: z.string().max(220),
+  /** In quotes, as "2026-12-26". The newest post comes first. */
+  date: z.iso.date(),
+  topic: z.string(),
+  /** Comes first among posts of the same day, and shows on the homepage. */
+  pinned: z.boolean().optional(),
+});
+
+function readFolder<T extends object>(folder: string, schema: z.ZodType<T>) {
   const path = join(process.cwd(), "content", folder);
   return readdirSync(path)
     .filter((file) => file.endsWith(".mdx"))
@@ -38,9 +45,30 @@ function readFolder<T extends { order: number }>(folder: string, schema: z.ZodTy
         throw new Error(`content/${folder}/${file}\n${why}`);
       }
       return { ...result.data, slug: file.replace(/\.mdx$/, ""), body: (match[2] ?? "").trim() };
-    })
-    .sort((a, b) => a.order - b.order);
+    });
 }
 
-export const getWork = () => readFolder("work", workSchema);
-export const getExperience = () => readFolder("experience", experienceSchema);
+const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order;
+
+export const getWork = () => readFolder("work", workSchema).sort(byOrder);
+export const getExperience = () => readFolder("experience", experienceSchema).sort(byOrder);
+export const getPosts = () =>
+  readFolder("blog", postSchema)
+    .map((post) => ({
+      ...post,
+      minutes: Math.max(1, Math.round(post.body.split(/\s+/).length / 200)),
+    }))
+    .sort(
+      (a, b) =>
+        b.date.localeCompare(a.date) ||
+        Number(b.pinned ?? false) - Number(a.pinned ?? false) ||
+        a.slug.localeCompare(b.slug),
+    );
+
+export const dateLabel = (date: string) =>
+  new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });

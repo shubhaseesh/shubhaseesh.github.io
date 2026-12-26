@@ -7,7 +7,7 @@ export function Footer() {
         {site.name}, {site.location}
       </p>
       <p>
-        <a className="link" href={site.source.replace("/blob/develop/apps/web", "")}>
+        <a className="link" href={site.source}>
           Source code for this site
         </a>
       </p>

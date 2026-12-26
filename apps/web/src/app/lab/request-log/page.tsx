@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Part } from "@/features/inspect/part";
 import { RequestLog } from "@/features/request-log/request-log";
 
 export const metadata: Metadata = {
@@ -15,13 +14,7 @@ export default function RequestLogPage() {
         This is a day of made-up website requests. Scroll it, search it, or sort by time taken. Only
         the rows you can see are drawn, so the page stays quick however long the list gets.
       </p>
-      <Part
-        name="Request log"
-        file="src/features/request-log/request-log.tsx"
-        note="A real table element, so screen readers get rows and columns. Search uses a deferred value to keep typing smooth."
-      >
-        <RequestLog />
-      </Part>
+      <RequestLog />
       <div className="prose mt-14">
         <h2>How it works</h2>
         <p>

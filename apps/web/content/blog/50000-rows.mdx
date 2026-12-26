@@ -1,0 +1,38 @@
+---
+title: Showing 50,000 rows without drawing them
+summary: How a long table stays quick without a library, and the one browser feature you give up for it.
+date: "2026-12-26"
+topic: Performance
+---
+
+A browser can hold 50,000 table rows, but you pay for every one of them each time the page is laid out. The reader only ever sees about a dozen. So the [request log](/lab/request-log) draws those, and leaves space for the rest.
+
+## One rule makes it simple
+
+Every row is exactly 44 pixels tall. That means the scroll position alone says which rows are visible. There is no row to measure:
+
+```ts
+const visible = Math.ceil(view.height / rowHeight);
+const first = Math.floor(view.top / rowHeight);
+```
+
+It draws six spare rows on each side, so fast scrolling doesn't show a gap. Two empty rows, one above and one below, take up the height of everything that isn't drawn. The scrollbar has the right size and moves the way you expect.
+
+If rows could have different heights, this would stop working, and I would use a library. Long text is cut with an ellipsis to keep the rule true.
+
+## Typing has to win
+
+Searching 50,000 rows on every key press can make the text box feel slow. React's `useDeferredValue` lets the box update first and the table catch up a moment later:
+
+```ts
+const deferred = useDeferredValue(query);
+const rows = useMemo(() => runQuery(entries, deferred), [entries, deferred]);
+```
+
+## It is still a table
+
+It would be easier to build this from plain boxes, but then a screen reader hears a pile of text. This one is a real table. It also says how many rows match in total and which number each drawn row is, because the page itself no longer shows that.
+
+## What it costs
+
+Your browser's own find-in-page can't find a row that isn't drawn. That is a real loss, so the table has its own search. If a list is a few hundred rows long, I would draw all of them and keep find-in-page.

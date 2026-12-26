@@ -3,10 +3,17 @@ import { expect, test } from "@playwright/test";
 
 const pages = [
   "/",
+  "/work/document-ai",
   "/work/customer-platform",
   "/work/this-website",
   "/work/meeting-scheduler",
   "/lab/request-log",
+  "/blog",
+  "/blog/the-keyword-search-that-did-nothing",
+  "/blog/asking-three-times",
+  "/blog/50000-rows",
+  "/blog/the-button-that-lost-its-clicks",
+  "/blog/fits-the-screen-but-hidden",
   "/missing",
 ];
 
@@ -23,15 +30,11 @@ for (const path of pages) {
       await page.emulateMedia({ colorScheme });
       await page.goto(path);
       await expect(page.locator("html")).toHaveAttribute("data-theme", colorScheme);
-      const button = page.getByRole("banner").getByRole("button", { name: "Inspect" });
-      await button.click();
-      await expect(button).toHaveAttribute("aria-pressed", "true");
       const result = await new AxeBuilder({ page }).analyze();
       expect(result.violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth,
-      );
-      expect(overflow).toBeLessThanOrEqual(0);
+      // Not innerWidth: on a phone that grows together with a page that is too wide.
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
     }
     expect(errors).toEqual([]);
   });
@@ -55,13 +58,82 @@ test("every internal link leads somewhere", async ({ page, request }) => {
   }
 });
 
-test("inspect explains each part and links to its code", async ({ page }) => {
+test("UI work opens the screens directly", async ({ page }) => {
   await page.goto("/");
-  const note = page.locator(".part-note").first();
-  await expect(note).toBeHidden();
-  await page.getByRole("button", { name: "Inspect this page" }).click();
-  await expect(note).toBeVisible();
-  await expect(note.getByRole("link")).toHaveAttribute("href", /src\/sections\/hero\.tsx$/);
+  await page.getByRole("link", { name: "Try the UI demos" }).click();
+  await expect(page).toHaveURL(/\/work\/customer-platform$/);
+  await expect(page.getByRole("heading", { name: "CRM", level: 2 })).toBeInViewport();
+  const parts = page.getByRole("navigation", { name: "Parts of this project" });
+  await expect(parts.getByRole("link")).toHaveText([
+    "CRM",
+    "Component library",
+    "Workflows",
+    "Analytics",
+    "AI chat",
+    "Messages and settings",
+  ]);
+  await page.goto("/lab/request-log");
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "UI work" })
+    .click();
+  await expect(page.getByRole("heading", { name: "CRM", level: 2 })).toBeInViewport();
+});
+
+test("the project menu marks the part on screen", async ({ page }) => {
+  await page.goto("/work/customer-platform");
+  const parts = page.getByRole("navigation", { name: "Parts of this project" });
+  await expect(parts.locator("[aria-current]")).toHaveText("CRM");
+  await parts.getByRole("link", { name: "Messages and settings" }).click();
+  await expect(parts.locator("[aria-current]")).toHaveText("Messages and settings");
+  await expect(parts.locator("[aria-current]")).toBeInViewport({ ratio: 1 });
+});
+
+test("the blog opens from the menu and leads to a post", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Blog" }).click();
+  await expect(page.getByRole("heading", { name: "Blog", level: 1 })).toBeVisible();
+  await page.getByRole("link", { name: "Showing 50,000 rows without drawing them" }).click();
+  await expect(page).toHaveURL(/\/blog\/50000-rows$/);
+  await page.getByRole("link", { name: "All posts" }).click();
+  await expect(page).toHaveURL(/\/blog$/);
+});
+
+test("technologies show their logos", async ({ page }) => {
+  for (const [path, least] of [
+    ["/", 35],
+    ["/work/document-ai", 6],
+    ["/work/meeting-scheduler", 5],
+  ] as const) {
+    await page.goto(path);
+    const logos = page.locator('img[src^="/tech/"]');
+    expect(await logos.count()).toBeGreaterThanOrEqual(least);
+    for (const logo of await logos.all()) {
+      await logo.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+  }
+});
+
+test("the search lab ranks with the chosen setup", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "See my AI work" }).click();
+  const lab = page.getByRole("region", { name: "Search lab" });
+  const score = lab.getByRole("status");
+  await expect(score).toContainText("13 of 18 questions, and first for 12");
+  await expect(lab.getByText("The right article, Plans and prices, is number 12.")).toBeVisible();
+  await lab.getByRole("button", { name: "Combined, then re-sorted" }).click();
+  await expect(score).toContainText("13 of 18 questions, and first for 12");
+  await lab.getByRole("button", { name: "Keywords" }).click();
+  await expect(score).toContainText("12 of 18 questions, and first for 10");
+  await lab.getByRole("button", { name: "Combined", exact: true }).click();
+  await expect(score).toContainText("16 of 18 questions, and first for 10");
+  await lab.getByRole("button", { name: "All of it, in windows" }).click();
+  await expect(score).toContainText("16 of 18 questions, and first for 12");
+  await lab.getByLabel("Question").selectOption("What does error 429 mean?");
+  await expect(lab.locator("ol li").first()).toContainText("Connecting other tools");
 });
 
 test("the chosen theme is remembered", async ({ page }) => {
@@ -100,50 +172,4 @@ test("request log searches, sorts and draws few rows", async ({ page }) => {
   await page.getByLabel("Search requests").fill("nothing like this");
   await expect(matches).toHaveText("0 of 50,000 requests match");
   await expect(page.getByText("No requests match.")).toBeVisible();
-});
-
-test("customer platform: a move on the board starts the workflow", async ({ page }) => {
-  await page.goto("/work/customer-platform");
-  const tab = (name: string) => page.getByRole("tab", { name });
-  const status = page.getByRole("status").filter({ hasText: /workflow/i });
-
-  await page.getByLabel("Stage for Asha Rao").selectOption("Contacted");
-  await expect(page.getByRole("region", { name: "Contacted" })).toContainText("Asha Rao");
-  await expect(status).toHaveText("Workflow started for Asha Rao. Messages planned: 2.");
-
-  await tab("CRM").press("ArrowRight");
-  await expect(tab("Tables")).toBeFocused();
-  await page.getByLabel("Name, row 1").fill("Zoya Khan");
-
-  await tab("Workflows").click();
-  await expect(page.getByText("Day 0: WhatsApp message")).toBeVisible();
-  await expect(page.getByText("Day 2: Email message")).toBeVisible();
-
-  await tab("Channels").click();
-  await expect(page.getByText("Hi Zoya, thanks")).toBeVisible();
-  await page.getByLabel("Channel", { exact: true }).selectOption("SMS");
-  await page.getByLabel("Message").fill("a".repeat(161));
-  await expect(page.getByText("161 characters, sent as 2 parts.")).toBeVisible();
-  await page.getByLabel("Message").fill(`${"a".repeat(69)}😀`);
-  await expect(page.getByText("71 characters, sent as 2 parts.")).toBeVisible();
-});
-
-test("customer platform: every tab is accessible and fits", async ({ page }) => {
-  await page.goto("/work/customer-platform");
-  for (const name of ["CRM", "Tables", "Workflows", "Channels"]) {
-    await page.getByRole("tab", { name }).click();
-    const result = await new AxeBuilder({ page }).analyze();
-    expect(result.violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-  }
-});
-
-test("customer platform: cards can be dragged", async ({ page, isMobile }) => {
-  test.skip(isMobile, "Phones use the stage menu");
-  await page.goto("/work/customer-platform");
-  await page.getByText("Imran Qureshi").dragTo(page.getByRole("region", { name: "Won" }));
-  await expect(page.getByRole("region", { name: "Won" })).toContainText("Imran Qureshi");
 });

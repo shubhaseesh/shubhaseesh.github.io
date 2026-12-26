@@ -1,0 +1,49 @@
+---
+title: Finding documents that disagree
+summary: Search and AI review for company documents. It finds where a new document contradicts an approved one, and shows the exact line from both.
+role: AI engineer, in a team
+year: "2026"
+stack: [Python, LangGraph, DSPy, Milvus, BM25, Amazon Bedrock, TypeScript]
+order: 1
+---
+
+Companies keep their rules in documents, and the documents drift apart. One says refunds take 30 days, the next one says 14. An assistant that answers from both will sometimes be wrong, and it will still sound sure of itself.
+
+I work on the part that catches this before a document is approved.
+
+## How it works
+
+<Pipeline />
+
+Three decisions shape it:
+
+**Search in two ways.** Embeddings find the same idea in other words. Keyword search finds names, numbers and codes. Each one misses things the other finds.
+
+**The model must quote, and code checks the quote.** A language model can write a convincing line that isn't in the document. So every finding needs a word-for-word quote from both sides, and a finding without one is dropped.
+
+**A person decides.** The system never picks the winner. It puts the two lines next to each other.
+
+## Try the search
+
+This is a small version that runs in your browser, on 12 help articles I made up. The embeddings come from a real model, all-MiniLM-L6-v2, and were made in advance. The keyword search and the merging run live.
+
+Start with the question about messages running out. Then change the order, and let the model read all of the text.
+
+<SearchLab />
+
+No setup wins every question. That is why I look at the whole set of squares and not at one good example.
+
+## What I found
+
+**Most misses happened before the model saw anything.** I tested the system on conflicts I already knew about. When one was missed, the right passage had usually been found, but a later step sorted it too far down the list. A bigger model would not have helped. Keeping the combined order did, and it left fewer pairs to judge.
+
+**The embedding model was skipping text.** It reads 256 word pieces and ignores the rest, without an error. Many of our passages were longer, so a large part of the text had never been read. Reading in windows helped more than any other change I tried on a test copy.
+
+**Two products can have different rules without a conflict.** The review flagged differences between documents about unrelated products. I helped add a short description of what each document is about, and both checks now read it. That removed almost all of the false conflicts in our tests, and the real ones were still found.
+
+## What still goes wrong
+
+- A conflict that is only implied is easily missed. One document gave an example that made sense only with a 30-day trial, and never said "30 days".
+- The model doesn't always agree with itself. The same pair can get a different answer in the next run, with the same settings.
+- Small test sets are good at catching a step that breaks. They don't promise the same result on other documents.
+- I tried the windows fix on a test copy. When I wrote this, it was not yet in the product.

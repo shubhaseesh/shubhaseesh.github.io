@@ -17,7 +17,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const links = sections.flatMap(({ id, nav }) => (nav ? { href: `/#${id}`, label: nav } : []));
+  const links = [
+    { href: site.ai, label: "AI work" },
+    { href: site.work, label: "UI work" },
+    { href: "/blog", label: "Blog" },
+    ...sections.flatMap(({ id, nav }) => (nav ? { href: `/#${id}`, label: nav } : [])),
+  ];
 
   return (
     // The script below sets data-theme before React starts, so the server and browser differ here.

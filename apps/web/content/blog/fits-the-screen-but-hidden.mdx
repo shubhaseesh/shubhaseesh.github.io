@@ -1,0 +1,31 @@
+---
+title: Nothing was cut off, but the preview was missing
+summary: My layout checks passed on a phone while a whole preview was squashed to 34 pixels. Here is the check I was missing.
+date: "2026-12-26"
+topic: Testing
+---
+
+The [message composer](/work/customer-platform#messages-and-settings) has two parts: a form, and a picture of a phone that shows the message as it will arrive. On a wide screen they sit side by side. On a phone the picture goes below the form.
+
+Except that you couldn't see it. It was in the page, but its box was 34 pixels tall.
+
+## Why the checks passed
+
+I had a check on every screen that looks for anything sticking out past the right edge. Nothing did. I had an accessibility check too, and it had nothing to complain about. Neither of them asked whether you could see the thing.
+
+What found it was a plain test that pressed a button inside the preview. The test said the button wasn't visible.
+
+## Why it happened
+
+The two parts share a box with a fixed height. The picture's part had `overflow: hidden`, which lets it shrink to almost nothing. When space ran out, the form kept its size and the picture gave up its own.
+
+The fix was to let each part be as tall as its content on small screens, and let the box scroll.
+
+## Looking for the same fault elsewhere
+
+I then scanned all 22 screens at both sizes for two signs:
+
+- a box that hides its overflow and has more content than height
+- a button or input that is less than 12 pixels tall
+
+The scan also found hidden form inputs that had escaped their scrolling box on other screens. Those could have made a screen jump when you moved through it with the keyboard, so I fixed them too.

@@ -1,0 +1,288 @@
+{
+  "articles": [
+    {
+      "title": "Plans and prices",
+      "text": "There are three plans. Starter is for one person and costs 499 rupees a month. Growth is for small teams and costs 2,999 rupees a month. Enterprise has a price agreed with sales. Every plan includes the contact list, the shared inbox and email support. Growth adds workflows, reports and access for up to twenty people. Enterprise adds single sign-on, a named contact on our side and a yearly review of how the account is set up.\n\nYou can compare the plans side by side on the Billing page, where the plan you are on now is marked. Prices are shown without tax. Tax is added on the invoice, based on the address you gave when you signed up. If you change that address, the next invoice uses the new one, and invoices that were already sent stay as they are.\n\nPaying for a year at once costs the same as ten months. The yearly price is taken in one payment on the day you choose it. You can move from monthly to yearly at any time, and the days left in the current month are taken off the yearly price. Schools and registered charities pay half on every plan. To ask for this, send a copy of your registration certificate from the Billing page. We answer within three working days, and the lower price starts with the next invoice.\n\nMoving to a bigger plan happens at once, and you pay only for the days that are left in the month. Moving to a smaller plan waits until the month is over. If the smaller plan allows fewer people than you have, we ask you to pick who stays before the change goes through. Nobody is removed without you choosing.\n\nEach plan includes a number of messages a month: five hundred on Starter and ten thousand on Growth. When you reach eighty percent, the owner gets a notice. When the messages run out, sending stops until the next month or until you buy a pack. A pack has one thousand messages, costs 350 rupees and stays valid for a year. We never charge you for extra messages without asking first.\n\nPayment is by card, UPI or bank transfer. Bank transfer is only for yearly plans. If a card is refused, we try again after one, three and seven days. After the last try the account becomes read-only until it is paid. Invoices are sent on the first day of the month, and older ones can be downloaded as PDF files from the Billing page for eight years. To add your GST number, open Billing and press Company details.",
+      "read": 1095
+    },
+    {
+      "title": "Free trial",
+      "text": "Every new account starts with a free trial of the Growth plan. The trial lasts fourteen days and begins when you confirm your address, not when you first sign in. During the trial you can use everything in Growth, including workflows and reports, and you can invite your team. You don't need to enter a card to begin.\n\nA banner at the top of the page shows how many days are left. We also write to you three days before the trial ends, and once more on the last day. If you choose a plan during the trial, the plan starts when the trial is over, so you never lose free days by deciding early.\n\nIf you do nothing, the account moves to a read-only state on the fifteenth day. You can still sign in, look at your contacts and export them, but nothing can be sent and workflows stop. Your records are kept in this state for sixty days and are then deleted. Choosing a plan within those sixty days brings everything back as it was. One company can have one trial. If you need more time to decide, ask support before the last day, and they can add seven days once.\n\nA new account isn't empty. It opens with twenty made-up contacts and one finished workflow, so you can look around before you bring in your own. Press Clear the examples in Settings when you no longer need them. Your own records aren't touched when you do this.\n\nThe first page has a short list of things to do: add your logo, connect a channel, bring in contacts and invite a colleague. You can hide the list and open it again from the question mark. Most teams finish it in about an hour. If you would like company, book a call with us from the same place. The call is free, takes half an hour, and you can bring as many people as you want.\n\nSome things work differently before you pay. You can send up to one hundred messages, and each one ends with a line saying it was sent from a trial. Numbers from outside India can't be connected until the first payment, because of fraud. The API works, but only for reading. If your address belongs to a free mail service, we may ask for the name and website of your business before you can send anything.",
+      "read": 1128
+    },
+    {
+      "title": "Refunds",
+      "text": "You can ask for your money back on a yearly plan within thirty days of paying. Open the Billing page, choose the invoice and press Ask for a refund. The owner of the account has to do this, because the money goes back to the card or bank account that paid. We confirm by email on the same day.\n\nMonthly plans are not refunded. If you stop a monthly plan, it keeps working until the end of the month you have paid for, and there are no more payments after that. The same is true if you move to a smaller plan: the change happens when the current month is over.\n\nMoney usually arrives five to seven working days after we confirm. Banks outside India can take up to fifteen. If a payment was taken twice by mistake, you don't need to ask. We check for this every night and send the second payment back by ourselves. Message credits are different. Credits you have bought but not used can be returned within ninety days, less a fee of two percent. Credits that came free with a plan have no cash value and can't be returned.\n\nSome cases need a person to look at them. If you were charged after closing your account, write to us and we return the whole amount, however long ago it was. If the service didn't work for you because of a fault on our side, tell us which days, and we return those days on any plan, monthly ones as well.\n\nA refund on a yearly plan closes the plan at once. The account becomes read-only, and you have sixty days to take your data with you. If you only want to stop the plan from renewing, don't ask for a refund. Turn off Renew by itself on the Billing page, and you can use the plan until its last day. We remind you thirty days before a yearly plan renews.\n\nIf you disagree with a charge, please write to us before you ask your bank to take the money back. When a bank does that, we have to lock the account while it is being looked at, which can take six weeks. Anything you bought through a partner has to be refunded by that partner, because we never received your money. The partner's name is printed at the top of the invoice.",
+      "read": 1147
+    },
+    {
+      "title": "Inviting your team",
+      "text": "The owner and any admin can invite people. Open Settings, choose Team and enter one or more addresses. Each person gets a message with a link that works for seven days. If the link is too old, press Send again next to the name. People who have not accepted yet are shown in grey, and they don't count towards the number of people in your plan.\n\nChoose a role when you invite someone. An admin can change settings and see billing. A manager can see every contact and edit workflows. An agent sees only the contacts given to them. A viewer can look but not change anything. You can change a role later, and it takes effect the next time that person opens a page.\n\nWhen someone leaves, choose Remove next to the name. Their open conversations go to the person you pick in the next step, so no customer is left waiting. Notes and messages they wrote stay in the history with their name. Removing a person signs them out on every device within one minute. If the owner leaves, another admin can ask us to move the ownership, and we check with the company by phone before we do it.\n\nTeams help when many people work in one account. A team has its own inbox, its own contacts and a leader. New conversations go to the team you choose, and inside the team they are shared out in turn, or to the person with the fewest open ones. Someone who is away can switch on Not available, and they get nothing new until they come back.\n\nYou decide who sees what. By default, people see only the contacts of their own team. A manager can open all of them. A contact can be shared with one more person without moving it. Phone numbers can be hidden from agents, who then see only the last three digits, and calls and messages still work.\n\nEverything people do is kept in the activity log for a year: who signed in, who exported a list, who changed a price. The owner and admins can search it and download it. If somebody exports more than a thousand contacts, all admins are told at once. For contractors, set an end date when you invite them. On that date their access stops by itself, and the person who invited them gets a message the day before.",
+      "read": 1151
+    },
+    {
+      "title": "Signing in",
+      "text": "Sign in with your address and password, or with Google. If you signed up with Google, there is no password until you make one in Settings. A password needs at least twelve characters. We don't ask you to change it every few months, because that leads people to choose weaker ones.\n\nIf you forget it, press Forgot password on the sign-in page. We send a link that works for fifteen minutes and only once. If the message doesn't arrive, look in the spam folder, then check that you used the address you signed up with. For safety we show the same text whether or not the address has an account.\n\nTwo-step sign-in adds a code from an app on your phone. You can switch it on for yourself, and an admin can require it for everybody. When you switch it on we show ten backup codes. Keep them somewhere safe, because each one lets you in once if you lose your phone. After five wrong tries the account is locked for thirty minutes. An admin can unlock it sooner from the Team page. You stay signed in for thirty days on a device, or until you sign out there.\n\nLarger companies can sign in through their own system, such as Okta or Microsoft Entra. This is called single sign-on and is part of the Enterprise plan. Your IT team needs about half an hour to set it up. When it is on, passwords no longer work, except for the owner, who keeps one in case the other system is down. People who leave the company lose access here as soon as they are removed there.\n\nWe watch for sign-ins that look strange. If someone signs in from a new country, we send the person a message and ask for a code. If two sign-ins are too far apart to be the same person, both are stopped until the password is changed. You can see all the places where you are signed in on the Security page and close any of them.\n\nAn admin can limit sign-in to certain networks, for example the office. People outside see a page that says why they can't come in. Be careful to add your own network first. If you lock everybody out, the owner can ask us to clear the list, and we do that after a video call. The app on your phone can be opened with a fingerprint or your face.",
+      "read": 1133
+    },
+    {
+      "title": "Importing contacts",
+      "text": "You can bring contacts in from a CSV or an Excel file. Open Contacts and press Import. We read the first row as the names of the columns and guess which field each one belongs to. Check the guesses before you go on, because a column called Number could be a phone number or the number of an order.\n\nRows with a problem are shown in red with the reason beside them. You can correct them on the screen or leave them out. Nothing is saved until you press the last button, so closing the page halfway changes nothing. A contact is matched by address first and by phone number second. If a match is found, empty fields are filled in and fields that already have a value are left alone.\n\nA file can have up to fifty thousand rows and be up to twenty megabytes. Larger lists have to be split. Phone numbers need the country code, and if it is missing we add the one from your own address. An import can be undone for twenty-four hours from the Import history page. Undoing removes the contacts it created and puts back the old values of those it changed, unless somebody has edited them since.\n\nKeeping the list clean takes less work than cleaning it once a year. The Duplicates page shows contacts that look like the same person, with the reason we think so. You can join them one at a time or all the sure ones together. When two contacts are joined, messages and notes from both are kept, and you choose which name and number stay.\n\nTags and fields do different jobs. Use a tag for something that is true or not, such as VIP. Use a field for something with a value, such as a birthday or a size. You can make up to one hundred fields of your own. A field can be required, and then nobody can save a contact without it. Deleting a field deletes what was in it, and we keep a copy for fourteen days in case it was a mistake.\n\nA saved list updates itself. Pick the conditions, for example contacts in Pune who haven't bought anything since March, and people come and go as they match. A fixed list stays as it is. You can export either as a file. Exports are made in the background, and we send you a link that works for a day. Contacts who said they don't want messages are marked, and that mark can't be removed by an import.",
+      "read": 1182
+    },
+    {
+      "title": "Sending on WhatsApp",
+      "text": "To send on WhatsApp you connect a phone number that isn't used by the WhatsApp app on a phone. The set-up takes about ten minutes. You need to be an admin of your company's Meta business account. When the number is connected, its name and picture are the ones customers see.\n\nYou can answer a customer freely for twenty-four hours after their last message. After that you can only send a template that WhatsApp has approved. Write templates on the Templates page and send them for approval from there. Most are approved within an hour, but some take a day. A template that is rejected shows the reason, and you can change it and send it again.\n\nWhatsApp limits how many new people you can write to in a day. A new number starts at two hundred and fifty. The limit goes up by itself when people read your messages and don't block you. When many people block or report a number, its quality falls and WhatsApp can pause it. We show the quality on the Channels page and warn admins when it drops. To protect the number, we stop a campaign by ourselves if more than three percent of the people in it block you.\n\nA campaign sends one message to many people. Pick a list, pick a template and choose a time. Before you send, we show how many people will get it, how many are left out and what it will cost. People who asked not to get messages are always left out. So is anyone who had a campaign from you in the last twenty-four hours, unless you turn that off.\n\nTry it on a small part first. You can send two versions to ten percent each, wait four hours, and let the one with more replies go to the rest. Sending is spread out, so your team can keep up with the answers. You can pause a campaign in the middle. Messages that have already left can't be called back.\n\nOther channels follow their own rules. A text message is billed in parts of 160 characters, and one emoji makes each part shorter. In India the sender name and the text have to be registered with a telecom operator first, which takes about three days. Email needs a small change at the place where you bought your domain, and without it most messages end up in spam. If a customer has no WhatsApp, we can send a text message in its place, when you allow it.",
+      "read": 1105
+    },
+    {
+      "title": "Building workflows",
+      "text": "A workflow does something by itself when a deal changes. Each one starts with a trigger, such as a deal moving to a new stage. After that come steps: send a message, wait, or check something and stop if it isn't true. Press the plus between two steps to add one there, and drag a step to move it.\n\nTry a workflow before you switch it on. Pick a contact and press Test. The test shows which steps would run and what each message would say, and nothing is sent. When a workflow is on, a green dot is shown beside its name. Changes to a workflow apply to deals that enter it from then on. Deals that are already inside finish with the old steps.\n\nA workflow doesn't send at night. Messages planned between nine in the evening and nine in the morning wait until the morning, in the customer's own time zone. Each deal can be in the same workflow only once at a time. When a deal is won or lost, the steps that are left are cancelled. If a step fails, for example because a number doesn't exist, it is tried three times over an hour. After that the workflow stops for that deal and its owner gets a notice.\n\nA check looks at the deal and decides whether to go on. It can look at the value, a tag, the city, or whether the customer has answered. Put a check after a wait, so that nobody gets a reminder for something they already replied to. If a check isn't true, you can end the workflow there or send the deal down a second path.\n\nWorkflows can do more than send messages. A step can give the deal to someone, add a tag, make a task with a date, or call another tool. A step that calls another tool waits up to ten seconds for the answer. If you need the answer later, save it in a field and use it in the next message.\n\nThere are limits, to stop a mistake from growing. A workflow can have fifty steps. It can start another workflow, but a chain of more than five is stopped, and so is a workflow that would start itself. If a workflow suddenly starts for more than one thousand deals in ten minutes, we pause it and ask an admin whether that was meant. The History tab shows each change and who made it, and you can go back to any version from the last ninety days. Deleting a workflow doesn't recall what was sent.",
+      "read": 1076
+    },
+    {
+      "title": "Reports",
+      "text": "The Reports page shows how your team and your messages are doing. Pick a period at the top and every chart changes with it. You can compare a period with the one before, and the older one is drawn as a dashed line. Point at a chart to see the exact numbers for a day.\n\nThe funnel shows how many deals go from each stage to the next. Press a stage to see why deals stopped there, using the reasons your team picked when they closed them. If the reasons are mostly empty, make the field required in Settings, and the picture gets better within a few weeks.\n\nNumbers are brought up to date every fifteen minutes, so a deal you closed just now may not be there yet. Days begin and end at midnight in the time zone of the account, not of the person looking. Any report can be sent by email each Monday to people you choose, including people who have no account. Reports go back twenty-five months. For older numbers, download the raw data as a file from the bottom of the page. Agents see only their own numbers unless a manager shares a report with them.\n\nYou can build a report of your own. Choose what to count, such as deals, messages or replies, then choose how to divide it, for example by week, city or person. Put up to twelve reports on one page and share that page with a link. The link can have a password and an end date. People who open it can change the period but not the report.\n\nA goal is a number you want to reach by a date. Set one for the whole team or for each person. The line on the chart shows whether you are ahead or behind. Two days before the end, everybody with a goal gets a short summary. Goals can be private, and then only the person and their manager see them.\n\nSometimes two numbers don't agree. The most common reason is the date they count from: revenue counts from the day a deal is won, while new deals count from the day they were made. Refunds are taken off in the month they happen, not in the month of the sale. A reply counts for the person who wrote the last message before it. If a contact is erased, the count stays and only the name goes. Reports made with raw data can differ, because raw data keeps deals that were later deleted.",
+      "read": 1175
+    },
+    {
+      "title": "Your data and privacy",
+      "text": "Your data belongs to you. We store it in Mumbai, with a second copy in Hyderabad in case something happens to the first. It is encrypted when it is stored and when it travels. Our own staff can only open an account after an admin of that account allows it, and every visit is written down in a log that you can read.\n\nA contact can ask you what you know about them. Open the contact and press Download everything to get one file with their details, messages and notes. You can send that file to them as it is. If they ask to be forgotten, press Erase. The person's details are removed everywhere, and the numbers in your reports stay correct.\n\nWhen you close your account, we keep the data for sixty days in case you change your mind. Then it is deleted from our systems, and it disappears from the backups within another thirty days. We never sell data and we don't use your messages to train language models. We have a list of the companies that help us run the service, and we tell admins thirty days before a new one is added. The agreement on data processing can be signed online from the Privacy page.\n\nSome industries have extra rules. Hospitals and clinics should switch on Health mode, which hides the text of messages in notices and turns off previews on phones. Banks can ask for their own encryption key, which is part of the Enterprise plan. If you take the key away, nobody can read the data, and that includes us.\n\nYou can decide how long things are kept. Set a number of months for messages, files and call recordings, and older ones are deleted every night. A legal hold stops this for the contacts you choose. Only the owner can start or end a hold, and both are written in the log. Files larger than twenty-five megabytes aren't kept at all, only a link to them.\n\nIf something goes wrong with your data, we tell the owner within twenty-four hours of finding out, with what we know, what we don't know, and what you should do. Every year an outside company tries to break in, and we share the summary of what they found if you ask. If you find a weak spot yourself, write to the security team. We answer within two days and pay a reward for serious ones. Please don't test on accounts that belong to other people.",
+      "read": 1164
+    },
+    {
+      "title": "Connecting other tools",
+      "text": "You can connect the tools you already use from the Connections page. There are ready connections for Google Calendar, Slack, Shopify and Razorpay. Each one asks for permission on the other side, and you can take that permission back at any time. A connection belongs to the account, so it keeps working when the person who made it leaves.\n\nFor anything else there is an API. Make a key on the Developers page and give it a name that says what it is for. A key can be allowed only to read, or to read and write. We show it once, so copy it when you make it. If a key gets out, delete it, and it stops working at once.\n\nThe API accepts one hundred and twenty requests a minute for each account. Above that it answers with code 429 and says how many seconds to wait. To hear about changes without asking again and again, use webhooks. We call your address within a few seconds of the change and sign each call, so you can check that it came from us. If your server doesn't answer, we try again for up to three days, with longer and longer pauses. Failed calls are listed for a week and can be sent again by hand.\n\nThe Shopify connection brings in orders and customers. A new order can start a workflow, and so can a basket that somebody left behind, one hour after they left it. Orders from before the connection aren't brought in unless you ask, because that could send old customers a message by mistake.\n\nThe calendar connection lets a customer choose a time by themselves. You set the hours, the length and how much rest you need between two calls. When a time is taken, it disappears for everyone else. Both sides get a reminder an hour before. If a customer cancels, the time is free again and the owner of the deal is told.\n\nSlack can show new deals and lost deals in a channel, and you can answer a customer from there by replying in the thread. Files don't go across, only text. If a connection stops, for example because someone changed a password, we show a yellow mark on the Connections page and tell the person who made it. What was missed is fetched when it is connected again, as long as that is within seven days. There is a test area for developers with made-up data, and nothing you do there reaches a real customer. It is emptied on the first of each month.",
+      "read": 1108
+    },
+    {
+      "title": "Getting help",
+      "text": "Press the question mark at the bottom of any page to write to us. Tell us what you wanted to do and what happened instead, and add a picture of the screen if you can. The page you are on is sent with your message, so you don't need to describe where you are. You can follow the conversation there or by email.\n\nOn Starter we answer within one working day. On Growth we answer within four working hours. Enterprise customers have a phone number and an answer within thirty minutes, on any day. Working hours are nine to six in India, from Monday to Friday. Most questions are answered in the articles, and the search box at the top reads all of them.\n\nIf the service itself has a problem, the status page says so before you have to ask. You can sign up there to get a message when something breaks and when it is fixed. If we are down for more than forty-four minutes in a month, Growth and Enterprise customers get ten percent of that month back as credit. The credit appears on the next invoice, and you don't have to ask for it. Planned work is done on Sundays before six in the morning and is announced a week ahead.\n\nBefore you write, look at the short films. Each takes two or three minutes and shows one task from start to end. They have captions in English, Hindi, Tamil and Marathi. The whole product can be used in these four languages too. Change the language under your picture at the top, and it changes only for you.\n\nIf you'd rather learn with others, join the open class on Thursday at eleven. Someone from our team shows one topic and answers questions. It is recorded, and you can watch it later. For a larger team we can hold a private class on Growth and Enterprise. We need two weeks' notice, and up to forty people can join.\n\nYou can ask for things that don't exist yet. Write them on the Ideas page and vote for what others have asked for. We read all of them and answer the twenty with the most votes every three months. If we build yours, you hear about it first. When you write about a problem, one of us may ask to see your screen. You start the sharing and can stop it at any moment, and we can't click on anything. If you aren't happy with an answer, press Ask someone else, and a senior colleague looks at it on the same day.",
+      "read": 1150
+    }
+  ],
+  "questions": [
+    {
+      "text": "How long can I try it before paying?",
+      "answer": 1,
+      "phrase": "fourteen days",
+      "whole": [
+        0.1674, 0.3524, 0.314, 0.0401, 0.2048, -0.0677, 0.0706, 0.0826, 0.1045, 0.0391, 0.1182,
+        0.1754
+      ],
+      "windows": [
+        0.3264, 0.3524, 0.4143, 0.0401, 0.2048, -0.0421, 0.0913, 0.1691, 0.1199, 0.1718, 0.2158,
+        0.1754
+      ]
+    },
+    {
+      "text": "Who is allowed to add new people?",
+      "answer": 3,
+      "phrase": "owner and any admin can invite",
+      "whole": [
+        0.0453, 0.2258, -0.0832, 0.3464, 0.1444, 0.117, 0.17, 0.0185, -0.0077, 0.1301, 0.1234, 0.047
+      ],
+      "windows": [
+        0.1156, 0.2258, -0.0832, 0.353, 0.1861, 0.2239, 0.17, 0.0993, 0.0833, 0.1301, 0.1234, 0.1233
+      ]
+    },
+    {
+      "text": "Is there a discount for charities?",
+      "answer": 0,
+      "phrase": "charities pay half",
+      "whole": [
+        0.2364, 0.1173, 0.0628, -0.0016, 0.0222, -0.0967, -0.0581, -0.1175, 0.0635, -0.0078, 0.0744,
+        0.0521
+      ],
+      "windows": [
+        0.3111, 0.1173, 0.1607, 0.0169, 0.0222, -0.0435, 0.0602, 0.0051, 0.1343, -0.0078, 0.0941,
+        0.0692
+      ]
+    },
+    {
+      "text": "How many wrong passwords until I am locked out?",
+      "answer": 4,
+      "phrase": "five wrong tries",
+      "whole": [
+        0.0183, 0.2918, 0.1271, 0.0982, 0.4704, 0.0886, 0.0984, 0.1068, 0.1822, 0.2055, 0.1415,
+        0.0749
+      ],
+      "windows": [
+        0.1657, 0.2918, 0.2008, 0.1407, 0.4704, 0.1085, 0.1156, 0.216, 0.2504, 0.259, 0.1415, 0.0749
+      ]
+    },
+    {
+      "text": "What happens if lots of people block my number?",
+      "answer": 6,
+      "phrase": "WhatsApp can pause it",
+      "whole": [
+        0.0119, 0.1834, 0.1527, 0.2319, 0.2811, 0.2847, 0.4018, 0.2244, 0.1984, 0.2695, 0.1067,
+        0.1489
+      ],
+      "windows": [
+        0.2438, 0.2638, 0.2172, 0.335, 0.2877, 0.2847, 0.4018, 0.2244, 0.2233, 0.337, 0.2457, 0.1489
+      ]
+    },
+    {
+      "text": "Do you train AI on our conversations?",
+      "answer": 9,
+      "phrase": "train language models",
+      "whole": [
+        -0.0426, -0.0361, -0.0321, 0.0759, -0.0388, -0.0128, 0.0121, 0.1284, 0.0469, 0.0403, 0.0204,
+        0.0785
+      ],
+      "windows": [
+        0.0383, 0.1061, -0.0186, 0.1788, -0.0244, 0.088, 0.2126, 0.1723, 0.0919, 0.1507, 0.0918,
+        0.2581
+      ]
+    },
+    {
+      "text": "What does error 429 mean?",
+      "answer": 10,
+      "phrase": "code 429",
+      "whole": [
+        -0.0604, -0.0218, -0.0437, 0.0227, 0.0746, 0.1364, 0.0965, 0.1476, -0.0291, 0.0832, 0.0859,
+        0.1756
+      ],
+      "windows": [
+        0.0863, -0.0218, 0.0592, 0.0771, 0.1333, 0.1364, 0.0965, 0.1483, 0.081, 0.0845, 0.0889,
+        0.1756
+      ]
+    },
+    {
+      "text": "Do we get compensation for downtime?",
+      "answer": 11,
+      "phrase": "ten percent of that month back",
+      "whole": [
+        0.1825, 0.2125, 0.2179, 0.1223, 0.1022, 0.0169, 0.1468, 0.1665, 0.2196, 0.1681, 0.1977,
+        0.3029
+      ],
+      "windows": [
+        0.299, 0.2125, 0.2643, 0.1931, 0.1941, 0.1015, 0.1556, 0.2561, 0.233, 0.23, 0.2316, 0.3029
+      ]
+    },
+    {
+      "text": "What happens when my messages run out?",
+      "answer": 0,
+      "phrase": "messages run out",
+      "whole": [
+        0.0325, 0.1777, 0.131, 0.2637, 0.3027, 0.1668, 0.3095, 0.4316, 0.2118, 0.259, 0.2768, 0.2203
+      ],
+      "windows": [
+        0.3879, 0.2587, 0.2174, 0.3405, 0.3027, 0.2805, 0.4584, 0.4316, 0.2118, 0.3775, 0.3183,
+        0.2203
+      ]
+    },
+    {
+      "text": "My bank reversed the payment, why is my account locked?",
+      "answer": 2,
+      "phrase": "lock the account",
+      "whole": [
+        0.0582, 0.2023, 0.4315, 0.0462, 0.2644, -0.0086, 0.0403, 0.2086, 0.169, 0.1791, 0.0925,
+        0.1884
+      ],
+      "windows": [
+        0.2548, 0.2023, 0.4875, 0.0462, 0.2644, -0.0077, 0.0403, 0.2086, 0.169, 0.248, 0.1508,
+        0.1884
+      ]
+    },
+    {
+      "text": "Can I hide phone numbers from my staff?",
+      "answer": 3,
+      "phrase": "Phone numbers can be hidden",
+      "whole": [
+        0.0281, 0.0914, -0.0093, 0.303, 0.2337, 0.293, 0.262, 0.0139, 0.1166, 0.2977, 0.0709, 0.094
+      ],
+      "windows": [
+        0.1771, 0.1978, 0.0363, 0.3728, 0.2712, 0.293, 0.262, 0.0419, 0.217, 0.3748, 0.086, 0.1079
+      ]
+    },
+    {
+      "text": "How do I merge two records of the same person?",
+      "answer": 5,
+      "phrase": "Duplicates page",
+      "whole": [
+        0.0468, 0.1028, 0.0041, 0.195, 0.0079, 0.3108, -0.0296, 0.0064, 0.0878, 0.2426, -0.0306,
+        0.0128
+      ],
+      "windows": [
+        0.0541, 0.1441, 0.0481, 0.195, 0.0293, 0.3781, 0.0291, 0.052, 0.1816, 0.2426, 0.0217, 0.0296
+      ]
+    },
+    {
+      "text": "Can I test two versions of a campaign?",
+      "answer": 6,
+      "phrase": "send two versions",
+      "whole": [
+        0.0216, 0.1016, -0.0123, 0.0267, 0.0433, 0.0033, 0.0447, 0.0672, 0.0904, -0.055, 0.0629,
+        -0.0358
+      ],
+      "windows": [
+        0.0568, 0.1016, 0.0017, 0.0267, 0.0433, 0.0347, 0.3146, 0.0672, 0.1169, -0.0228, 0.0629,
+        0.1011
+      ]
+    },
+    {
+      "text": "Can I get back an older version of a workflow?",
+      "answer": 7,
+      "phrase": "go back to any version",
+      "whole": [
+        0.004, 0.143, 0.1239, 0.1179, 0.0246, 0.0746, 0.063, 0.3029, 0.0979, 0.1228, 0.093, 0.0986
+      ],
+      "windows": [
+        0.0892, 0.21, 0.1638, 0.1179, 0.0317, 0.0897, 0.0787, 0.4677, 0.0979, 0.1429, 0.1743, 0.0986
+      ]
+    },
+    {
+      "text": "Why do two reports show different revenue?",
+      "answer": 8,
+      "phrase": "two numbers don't agree",
+      "whole": [
+        0.3414, 0.0803, 0.0861, -0.0273, -0.114, 0.0029, -0.0296, 0.0321, 0.3896, 0.1774, 0.0173,
+        0.1083
+      ],
+      "windows": [
+        0.3414, 0.0803, 0.1399, 0.1095, -0.0469, 0.0125, 0.0686, 0.0321, 0.5369, 0.1774, 0.1258,
+        0.1098
+      ]
+    },
+    {
+      "text": "How soon will you tell us about a data breach?",
+      "answer": 9,
+      "phrase": "within twenty-four hours of finding out",
+      "whole": [
+        0.0154, 0.2052, 0.1668, 0.1783, 0.2639, 0.1693, 0.1987, 0.2327, 0.3814, 0.3952, 0.1829,
+        0.2806
+      ],
+      "windows": [
+        0.1297, 0.2358, 0.2537, 0.251, 0.2639, 0.1693, 0.2315, 0.3092, 0.4194, 0.4719, 0.2838,
+        0.2806
+      ]
+    },
+    {
+      "text": "Does an abandoned cart trigger anything?",
+      "answer": 10,
+      "phrase": "a basket that somebody left behind",
+      "whole": [
+        0.0116, 0.1089, 0.0678, 0.1457, 0.0745, 0.0151, -0.0064, 0.2375, 0.1497, 0.1178, 0.1328,
+        0.1318
+      ],
+      "windows": [
+        0.1202, 0.1089, 0.0903, 0.1573, 0.155, 0.0667, 0.0009, 0.2858, 0.1497, 0.1392, 0.294, 0.1318
+      ]
+    },
+    {
+      "text": "Can I use the product in Hindi?",
+      "answer": 11,
+      "phrase": "captions in English, Hindi",
+      "whole": [
+        0.0377, -0.003, 0.1726, -0.0545, 0.0333, -0.0306, 0.0114, -0.1163, -0.1268, 0.1886, -0.0366,
+        0.1227
+      ],
+      "windows": [
+        0.1389, 0.1917, 0.1726, -0.022, 0.0333, 0.0016, 0.2612, -0.1063, -0.0822, 0.1886, 0.0216,
+        0.3549
+      ]
+    }
+  ]
+}

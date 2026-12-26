@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "@xyflow/react/dist/base.css" layer(base);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* Colours come from Bengaluru's pink trumpet trees: petal, bark and evening sky. */
 :root {
@@ -11,6 +15,44 @@
   --field: #f7a8c9;
   --on-field: #26123a;
   --alert: #b3114f;
+  /* Accents for the platform demo. Used for dots, bars, icons and tints, never for text. */
+  --whatsapp: #129153;
+  --email: #2f6fdb;
+  --sms: #d07a10;
+  --rcs: #7c4ddb;
+  --stage-new: #3b8bd4;
+  --stage-contacted: #e0a21b;
+  --stage-qualified: #7c4ddb;
+  --stage-proposal: #e0569a;
+  --stage-won: #16a05a;
+  --stage-lost: #8a819a;
+  /* The dark rail beside the platform demo stays dark in both themes. */
+  --rail: #26123a;
+  --on-rail: #ffffff;
+  /* shadcn/ui names. Its "muted" surface is called "subtle" here, because muted is already a text colour. */
+  --background: #ffffff;
+  --foreground: #26123a;
+  --card: #ffffff;
+  --card-foreground: #26123a;
+  --popover: #ffffff;
+  --popover-foreground: #26123a;
+  --primary: #3a1a5c;
+  --primary-foreground: #ffffff;
+  --secondary: #f3eef6;
+  --secondary-foreground: #26123a;
+  --subtle: #f8f5fa;
+  --muted-foreground: #655574;
+  --accent: #f6edf4;
+  --accent-foreground: #26123a;
+  --destructive: #b3114f;
+  --border: #e7dfec;
+  --input: #d5c8de;
+  --ring: #c24b86;
+  --chart-1: #7c4ddb;
+  --chart-2: #e0569a;
+  --chart-3: #3b8bd4;
+  --chart-4: #e0a21b;
+  --chart-5: #16a05a;
   color-scheme: light;
 }
 
@@ -24,6 +66,41 @@
   --field: #5c1a45;
   --on-field: #ffe6f1;
   --alert: #ff8fb8;
+  --whatsapp: #4fd08a;
+  --email: #86adff;
+  --sms: #f3b260;
+  --rcs: #b99cff;
+  --stage-new: #8cc2f0;
+  --stage-contacted: #f3c66b;
+  --stage-qualified: #b99cff;
+  --stage-proposal: #f7a8c9;
+  --stage-won: #5fd394;
+  --stage-lost: #a59cb3;
+  --rail: #12081c;
+  --on-rail: #f8eaf2;
+  --background: #1a0d28;
+  --foreground: #f8eaf2;
+  --card: #21122f;
+  --card-foreground: #f8eaf2;
+  --popover: #271638;
+  --popover-foreground: #f8eaf2;
+  --primary: #f7a8c9;
+  --primary-foreground: #26123a;
+  --secondary: #35214a;
+  --secondary-foreground: #f8eaf2;
+  --subtle: #251535;
+  --muted-foreground: #c0abcf;
+  --accent: #382350;
+  --accent-foreground: #f8eaf2;
+  --destructive: #ff8fb8;
+  --border: #3d2953;
+  --input: #573f70;
+  --ring: #f7a8c9;
+  --chart-1: #b99cff;
+  --chart-2: #f58ab8;
+  --chart-3: #8cc2f0;
+  --chart-4: #f3c66b;
+  --chart-5: #5fd394;
   color-scheme: dark;
 }
 
@@ -38,6 +115,43 @@
   --color-field: var(--field);
   --color-on-field: var(--on-field);
   --color-alert: var(--alert);
+  --color-whatsapp: var(--whatsapp);
+  --color-email: var(--email);
+  --color-sms: var(--sms);
+  --color-rcs: var(--rcs);
+  --color-stage-new: var(--stage-new);
+  --color-stage-contacted: var(--stage-contacted);
+  --color-stage-qualified: var(--stage-qualified);
+  --color-stage-proposal: var(--stage-proposal);
+  --color-stage-won: var(--stage-won);
+  --color-stage-lost: var(--stage-lost);
+  --color-rail: var(--rail);
+  --color-on-rail: var(--on-rail);
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-subtle: var(--subtle);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
   --font-sans: "Anek Latin Variable", system-ui, sans-serif;
 }
 
@@ -47,6 +161,13 @@
     color: var(--ink);
     font-size: 106.25%;
     line-height: 1.55;
+  }
+
+  /* Screens and shadcn/ui parts use the soft border unless told otherwise. */
+  .strip-frame *,
+  [data-slot],
+  [data-slot] * {
+    border-color: var(--border);
   }
 
   :focus-visible {
@@ -76,6 +197,8 @@
     letter-spacing: -0.025em;
     line-height: 1;
     text-wrap: balance;
+    /* A long word, like a web address, breaks instead of making the page wider than a phone. */
+    overflow-wrap: break-word;
   }
 
   .link,
@@ -120,6 +243,29 @@
       max-width: 60rem;
       margin-block: 2.5rem;
     }
+    & > ul {
+      padding-left: 1.25em;
+      list-style: disc;
+    }
+    & > ul > li + li {
+      margin-top: 0.5em;
+    }
+    & > pre {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      background: #26123a;
+      padding: 1.1em 1.3em;
+      color: #f8eaf2;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    & :not(pre) > code {
+      border-radius: 0.3em;
+      background: var(--haze);
+      padding: 0.1em 0.35em;
+      font-size: 0.9em;
+    }
     & h2 {
       margin-top: 2.2em;
       font-size: 1.75rem;
@@ -128,30 +274,16 @@
     }
   }
 
-  /* Inspect */
-  .part-note {
-    display: none;
+  /* A row of app screens. The first one lines up with the page, the next one peeks in. */
+  .strip {
+    --edge: clamp(1.25rem, 4vw, 3rem);
+    --inset: max(var(--edge), calc((100vw - 82rem) / 2 + var(--edge)));
+    padding-inline: var(--inset);
+    scroll-padding-inline: var(--inset);
   }
 
-  [data-inspect] .part {
-    outline: 3px dashed var(--ink-soft);
-    outline-offset: -3px;
-  }
-
-  [data-inspect] .part-note {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    padding: 0.75rem clamp(1.25rem, 4vw, 3rem);
-    background: var(--ink);
-    color: var(--ground);
-
-    & span {
-      max-width: 75ch;
-    }
-    & a {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-    }
+  .strip-frame {
+    width: min(76rem, calc(100vw - var(--inset) - clamp(1.75rem, 5vw, 5rem)));
+    height: clamp(36rem, calc(100svh - 8rem), 46rem);
   }
 }

@@ -3,5 +3,13 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
   "css": { "parser": { "tailwindDirectives": true } },
-  "linter": { "domains": { "next": "recommended", "react": "recommended" } }
+  "linter": { "domains": { "next": "recommended", "react": "recommended" } },
+  "overrides": [
+    { "includes": ["apps/web/src/components/shadcn/**"], "linter": { "enabled": false } },
+    {
+      "includes": ["apps/web/public/tech/**"],
+      "linter": { "enabled": false },
+      "formatter": { "enabled": false }
+    }
+  ]
 }
